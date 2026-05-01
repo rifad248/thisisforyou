@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ For Sana ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL & AESTHETIC DARK MODE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff82aa;
+            border-radius: 10px;
+        }
+
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: default;
+        }
+
+        /* --- DREAMY CANVAS BACKGROUND --- */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ff82aa;
+            margin-bottom: 20px;
+            min-height: 1.5em;
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .main-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            font-style: italic;
+            background: linear-gradient(135deg, #ffffff 0%, #ff82aa 50%, #b76eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 80px rgba(255, 130, 170, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .main-name.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 2s ease 1s;
+        }
+        .tagline.visible { opacity: 1; }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-title {
+            text-align: center;
+            margin: 100px 0 60px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff82aa, #b76eff);
+            margin: 15px auto 0;
+            border-radius: 10px;
+        }
+
+        /* --- NEON NICKNAME GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(183, 110, 255, 0.15), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(183, 110, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(183, 110, 255, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 130, 170, 0.5);
+        }
+
+        .card-name.neon-purple {
+            text-shadow: 0 0 20px rgba(183, 110, 255, 0.6);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+        }
+
+        /* --- THE LETTER SECTION --- */
+        .letter-container {
+            margin: 100px 0;
+            position: relative;
+        }
+
+        .letter-box {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Gradient Border Effect */
+        .letter-box::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ff82aa, #b76eff, #6496ff, #ff82aa);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 4px;
+            animation: gradientBorder 6s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+        }
+
+        .letter-sign {
+            text-align: right;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ff82aa;
+        }
+
+        /* --- INTERACTIVE SECRET BUTTON --- */
+        .secret-section {
+            text-align: center;
+            margin: 60px 0 120px;
+        }
+
+        .secret-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secret-btn:hover {
+            border-color: #ff82aa;
+            color: #ff82aa;
+            box-shadow: 0 0 30px rgba(255, 130, 170, 0.2);
+        }
+
+        .secret-message {
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #b76eff;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            text-shadow: 0 0 20px rgba(183, 110, 255, 0.5);
+            display: none;
+        }
+        
+        .secret-message.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .main-name { font-size: 5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .letter-box { padding: 30px; }
+            .letter-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="subtitle" id="typewriter"></p>
+            <h1 class="main-name" id="hero-name">Sanaa</h1>
+            <p class="tagline" id="hero-tagline">Because an ordinary name wasn't enough for an extraordinary person.</p>
+        </section>
+
+        <!-- The Aliases -->
+        <h2 class="section-title reveal">The Versions of You</h2>
+        <div class="grid">
+            
+            <div class="card reveal">
+                <div class="card-icon">🧬</div>
+                <h3 class="card-name">S-Na</h3>
+                <p class="card-desc">The scientific fact that you are literally coded into my life.</p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">✨</div>
+                <h3 class="card-name neon-purple">Sana Rose</h3>
+                <p class="card-desc">Expensive, elegant, and the kind of beautiful that stops traffic.</p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">👑</div>
+                <h3 class="card-name">Lady Sana</h3>
+                <p class="card-desc">For when you're operating on a level that these peasants can't understand.</p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">🤍</div>
+                <h3 class="card-name">My Sana</h3>
+                <p class="card-desc">Raw, unfiltered, and the truest meaning of the word 'Heart'.</p>
+            </div>
+
+        </div>
+
+        <!-- The Letter -->
+        <div class="letter-container reveal">
+            <div class="letter-box">
+                <p class="letter-text">
+                    I could have just written you a paragraph, but you don't get basic energy from me. <br><br>
+                    You're the kind of person who changes the vibe of a room when you walk in. You're my 3 AM phone call, my safe space, and my favorite human alive. <br><br>
+                    This is just a small digital version of how massive you actually are to me. Never settle for being ordinary, Sana. You were meant to be the main character.
+                </p>
+                <p class="letter-sign">— Your Person, Forever.</p>
+            </div>
+        </div>
+
+        <!-- Interactive Secret -->
+        <div class="secret-section reveal">
+            <button class="secret-btn" onclick="revealSecret()">Click to reveal a secret</button>
+            <div class="secret-message" id="secret-text">
+                You're my favorite notification.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Crafted with code & love, exclusively for her.
+    </footer>
+
+    <!-- JAVASCRIPT FOR MAGIC -->
+    <script>
+        // 1. Typewriter Effect
+        const typewriterText = "Redefining the name Sana...";
+        const typewriterElement = document.getElementById('typewriter');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < typewriterText.length) {
+                typewriterElement.innerHTML += typewriterText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 80);
+            } else {
+                typewriterElement.innerHTML += '<span class="cursor-blink">|</span>';
+                // Trigger name animation after typing is done
+                setTimeout(() => {
+                    document.getElementById('hero-name').classList.add('visible');
+                    document.getElementById('hero-tagline').classList.add('visible');
+                }, 500);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+
+        // 3. Interactive Secret Button
+        function revealSecret() {
+            const secret = document.getElementById('secret-text');
+            if(secret.classList.contains('show')) {
+                secret.classList.remove('show');
+            } else {
+                secret.classList.add('show');
+            }
+        }
+
+        // 4. Dreamy Particle Background (Hearts & Stars)
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                // Mix of pinks and purples
+                const colors = [
+                    'rgba(255, 130, 170, ', 
+                    'rgba(183, 110, 255, ', 
+                    'rgba(100, 150, 255, '
+                ];
+                this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = this.colorBase + this.opacity + ')';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            // Adjust particle count based on screen size to keep it smooth on mobile
+            let numParticles = (canvas.width * canvas.height) / 8000;
+            if (numParticles > 150) numParticles = 150;
+            
+            for (let i = 0; i < numParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+        window.addEventListener('resize', initParticles);
+
+    </script>
+</body>
+</html>
